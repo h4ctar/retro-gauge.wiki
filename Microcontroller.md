@@ -11,7 +11,6 @@
 - High beam
 - Button
 - Battery voltage
-- **Clock**
 
 Total of 9 input lines
 
@@ -39,7 +38,7 @@ Total of 11 output lines
 
 ## Programmer
 
-I'll just use an Arduino Uno to program it.
+The Arduino Uno can program it.
 
 # Clock
 
