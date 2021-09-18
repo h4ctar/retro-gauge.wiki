@@ -1,30 +1,38 @@
+An LCD will be used to display the speed, ODO, trip, battery voltage and time.
+
+# Requirements
+
+It needs to support alpha numeric characters and have enough characters to display text without too much scrolling.
+It needs to be readable during the day and night.
+
 # Selected Components
 
 ## LCD display
 
-- **VIM-878-DP-FC-S-LV**
+The VIM-878-DP-FC-S-LV transflective LCD display will be used.
+It can be bought from Digi-Key.
+A transflective LCD is best as it works well in both bright sunlight and at night with a backlight.
+
+Some specs:
 - 8 digit 14 segment
-- transflective LCD (this is a good balance between daytime and nightime with backlight)
-- 52mm \_ 22mm
+- Transflective
+- 52mm * 22mm big
 - 4 backplanes
-- total of 8 \_ 16 = 128 segments
+- Total of 8 * 16 = 128 segments
 - 3 to 4.6V
-- $2.05
 - [Datasheet](https://media.digikey.com/pdf/Data%20Sheets/Varitronix%20PDFs/VIM-878.pdf)
 
 ![LCD display](vim878.png)
 
 ## LCD driver
 
-- **HT1621B**
-- [Datasheet](https://www.holtek.com/documents/10179/116711/HT1621v321.pdf)
-- 2.4 - 5.2V
+The HT1621B will be used to drive the LCD.
+There are some Arduino libraries to interface with it.
+
+- 2.4 to 5.2V
 - SSOP package
-- 32 segments by 4 commons (exactly what is needed)
-
-# Notes
-
-A transflective LCD is selected as it works well in both bright sunlight and at night with a backlight.
+- 32 segments by 4 commons = 128 segments (exactly what is needed)
+- [Datasheet](https://www.holtek.com/documents/10179/116711/HT1621v321.pdf)
 
 # Segment mapping
 
@@ -98,13 +106,11 @@ The address mapping maps digits to the 4 memory addresses that the font nibbles 
 
 This font table and address mapping should be enough to display text on the LCD.
 
-# Prototype
+# Spike
 
-The prototype will use the HT1621D chip witch has less segments and only 3 commons but is a DIP package so a solderless breadboard can be used.
+The [spike](https://github.com/bensmith87/motorcycle-tacho/tree/main/spikes/lcd) will use the HT1621D chip witch has less segments and only 3 commons but is a DIP package so a solderless breadboard can be used.
 
 It'll also test that the ISP pins can also be used for LCD control.
-
-TODO: add links to the code.
 
 ![LCD prototype](lcd-prototype.jpg)
 
