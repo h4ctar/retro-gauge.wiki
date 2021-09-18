@@ -2,52 +2,49 @@ A microcontroller is needed to run the code.
 
 # Requirements
 
-The microcontroller needs to be fast enough to process the tachometer and speedometer signals and it needs to have enough IO pins to support all the sensors and indicators.
+The microcontroller needs to be fast enough to process the tachometer and speedometer signals.
+It needs to have enough IO pins to support all the sensors and indicators.
+It needs to have enough flash memory for the program.
+And it should have some EEPROM to store the ODO and trip meter.
 
-## Inputs
+Here are all the required inputs and outputs:
 
-- Tacho
-- Speedo
-- Oil pressure
-- Left turn signal
-- Right turn signal
-- Neutral
-- High beam
-- Button
-- Battery voltage
+| Function        | Type           | Number of pins             |
+| --------------- | -------------- | -------------------------- |
+| Tacho           | Digital input  | 1                          |
+| Speedo          | Digital input  | 1                          |
+| Oil pressure    | Digital input  | 1                          |
+| Turn signals    | Digital input  | 2                          |
+| Neutral         | Digital input  | 1                          |
+| High beam       | Digital input  | 1                          |
+| Mode button     | Digital input  | 1                          |
+| Battery voltage | Analog input   | 1                          |
+| Stepper motor   | Digital output | 4 (could be 3)             |
+| RBG LEDs        | Digital output | 1                          |
+| LCD Backlight   | Digital output | 1                          |
+| LCD             | Digital output | 3                          |
+| ISP             | Digital IO     | 3 (can be shared with LCD) |
+| Real time clock | Digital IO     | 2                          |
 
-Total of 9 input lines
-
-## Outputs
-
-- Stepper - 4 lines
-- LCD - 3 lines
-- Oil pressure - 1 line
-- Turn signal - 1 line
-- Neutral - 1 line
-- High beam - 1 line
-- LCD backlight - 1 line
-- ISP - 3 lines (can be shared with other outputs)
-
-Total of 12 output lines
+For a total of 19 digital IOs and one analog input.
 
 # Selected Components
 
-## Microcontroller
+The ATmega328P-PU will be used, it's used in the Arduino Uno.
 
-- **ATmega328P**
+Here are the interesting ATmega328P-PU specs:
+
+* 32 kilobytes programmable memory
+* 2048 bytes of RAM
+* 1024 bytes of EEPROM
 - 23 programmable lines
-- 2.7 - 5.5V
+- 2.7 to 5.5 operating voltage
 - TQFP package
 - [Datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf)
 
-## Programmer
-
-The Arduino Uno can program it by ISP.
-
 # Clock
 
-An external 16MHz crystal for the clock with two 22pF caps.
+An external 16MHz crystal and two 22pF capacitors are required to get the fastest clock speed on the ATmega328P-PU.
 
 # Fuses
 
@@ -74,11 +71,12 @@ An external 16MHz crystal for the clock with two 22pF caps.
 
 0b11111101
 
-# Prototype
+# Spike
 
-The prototype is using the DIP version of the ATMega328P on a solderless breadboard to run the blink sketch.
+A spike has executed to investigate using the ATMega328P barebones.
+The spike is using the DIP version of the ATMega328P on a solderless breadboard to run the blink sketch.
 
-TODO: link to code
+[Spike source](https://github.com/bensmith87/motorcycle-tacho/tree/main/spikes/mcu)
 
 1. Install AVR dude
 
