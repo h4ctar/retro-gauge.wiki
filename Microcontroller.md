@@ -40,7 +40,6 @@ Here are the interesting ATmega328P-PU specs:
 - 23 programmable lines
 - 2.7 to 5.5 operating voltage
 - TQFP package
-- [Datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf)
 
 # Clock
 
@@ -63,20 +62,44 @@ An external 16MHz crystal and two 22pF capacitors are required to get the fastes
 
 0b11110111
 
+(this seems wrong!) should be 0b11111111 to use the external crystal oscillator.
+
 ## High Byte Fuses
+
+| Bit | Name     | Description                               | Value |
+| --- | -------- | ----------------------------------------- | ----- |
+| 7   | RSTDISBL | External reset disable                    | 1     |
+| 6   | DWEN     | Debug wire enable                         | 1     |
+| 5   | SPIEN    | Enable serial programming                 | 0     |
+| 4   | WDTON    | Watchdog timer always on                  | 1     |
+| 3   | EESAVE   | Preserve EEPROM memory through chip erase | 0     |
+| 2   | EBOOTSZ1 | Sets the bootloder size memory            | 1     |
+| 1   | EBOOTSZ0 |                                           | 1     |
+| 0   | BOOTRST  | Select the reset vector                   | 0     |
 
 0b11010110
 
 ## Extended Fuse Bits
 
+| Bit | Name      | Description                       | Value |
+| --- | --------- | --------------------------------- | ----- |
+| 7   |           | Not used                          | 1     |
+| 6   |           |                                   | 1     |
+| 5   |           |                                   | 1     |
+| 4   |           |                                   | 1     |
+| 3   |           |                                   | 1     |
+| 2   | BODLEVEL2 | Sets the brown-out detector level | 1     |
+| 1   | BODLEVEL1 |                                   | 0     |
+| 0   | BODLEVEL0 |                                   | 1     |
+
 0b11111101
+
+This sets the brown out voltage to 2.7V.
 
 # Spike
 
-A spike has executed to investigate using the ATMega328P barebones.
+A [spike](https://github.com/bensmith87/motorcycle-tacho/tree/main/spikes/mcu) has executed to investigate using the ATMega328P barebones.
 The spike is using the DIP version of the ATMega328P on a solderless breadboard to run the blink sketch.
-
-[Spike source](https://github.com/bensmith87/motorcycle-tacho/tree/main/spikes/mcu)
 
 1. Install AVR dude
 
@@ -121,3 +144,4 @@ avrdude -v -patmega328p -cstk500v1 -P/dev/ttyACM0 -b19200 -Uflash:w:blink.hex
 - [Getting started with the ATMega328P](https://www.instructables.com/Getting-Started-With-the-ATMega328P/)
 - [Programming ATMega328P Barebone](https://ezcontents.org/programming-atmega328p-barebone)
 - [Fuses](http://www.martyncurrey.com/arduino-atmega-328p-fuse-settings/)
+- [More fuses](https://www.allaboutcircuits.com/projects/atmega328p-fuse-bits-and-an-external-crystal-oscillator/)
